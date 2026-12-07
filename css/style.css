@@ -1,80 +1,52 @@
-/* ---------- Tokens ---------- */
-:root {
-  --bg: #0d0c0a;
-  --bg-2: #15130f;
-  --ink: #f1ead8;
-  --muted: #9a917c;
-  --line: rgba(241, 234, 216, 0.13);
-  --accent: #f2c230;
-  --accent-ink: #0d0c0a;
-  --fill: var(--accent);
-  --accent-soft: rgba(242, 194, 48, 0.14);
-  --serif: "Instrument Serif", "Times New Roman", serif;
-  --sans: "Archivo", system-ui, sans-serif;
+/* ---------- Tokens ----------
+   Estilo "papel e vinho" (aprovado em 07/12/2026): papel claro por padrão,
+   título com serifa normal (Lora), texto em Source Sans 3, vinho litúrgico.
+   O tema escuro só aparece se a pessoa escolher em Ajustes. */
+:root, :root[data-theme="light"] {
+  --bg: #f6f1e8;
+  --bg-2: #fffdf8;
+  --ink: #2a211b;
+  --muted: #74675b;
+  --line: rgba(42, 33, 27, 0.14);
+  --accent: #8a2a2b;
+  --accent-ink: #fffdf8;
+  --fill: #8a2a2b;
+  --accent-soft: rgba(138, 42, 43, 0.08);
+  --serif: "Lora", Georgia, "Times New Roman", serif;
+  --sans: "Source Sans 3", system-ui, -apple-system, sans-serif;
   --tab-h: 64px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --lit-g: #6f9a4a; --lit-v: #9a72c4; --lit-r: #d4493f; --lit-p: #dd96ae; --lit-w: #f1ead8;
+  --lit-g: #3d6a2c; --lit-v: #5b3478; --lit-r: #a3262a; --lit-p: #b8607e; --lit-w: #e9e1d2;
   --grain: none;
   --rule-h: 1px; --rule-b: 0;
-  --tab-bg: var(--bg); --tab-borda: 1px solid var(--line);
-  --btn-moldura: none;
-  --eyebrow-cor: var(--muted);
-  --pag-borda: none;
-  --tab-ink: var(--ink); --tab-mudo: var(--muted); --tab-ativo: var(--accent); --tab-ind: var(--accent); --tab-em: var(--accent);
-  --sel-bg: var(--accent); --sel-ink: var(--accent-ink);
-  --fundo-painel: rgba(0, 0, 0, 0.45);
-  --cal-santo: #f2c230; --cal-festa: #d4493f;
-  color-scheme: dark;
-}
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --bg: #faf8f2;
-    --bg-2: #ffffff;
-    --ink: #14120e;
-    --muted: #6b6558;
-    --line: rgba(20, 18, 14, 0.13);
-    --accent: #8a6500;
-    --fill: #f2c230;
-    --accent-ink: #14120e;
-    --accent-soft: rgba(138, 101, 0, 0.1);
-    --lit-g: #3d6a2c; --lit-v: #5b3478; --lit-r: #a3262a; --lit-p: #b8607e; --lit-w: #fbf4e2;
-    --rule-h: 1px; --rule-b: 0;
-    --tab-bg: #14120e; --tab-borda: 1px solid rgba(255, 255, 255, 0.08);
-    --btn-moldura: none;
-    --eyebrow-cor: var(--accent);
-    --pag-borda: none;
-    --tab-ink: #f3ecdb; --tab-mudo: rgba(243, 236, 219, 0.6); --tab-ativo: #f2c230; --tab-ind: #f2c230; --tab-em: #f2c230;
-    --fundo-painel: rgba(20, 18, 14, 0.32);
-    --cal-santo: #b07c10; --cal-festa: #b3261e;
-    --grain: none;
-    --sel-bg: #f2c230; --sel-ink: #14120e;
-    color-scheme: light;
-  }
-}
-
-:root[data-theme="light"] {
-  --bg: #faf8f2;
-  --bg-2: #ffffff;
-  --ink: #14120e;
-  --muted: #6b6558;
-  --line: rgba(20, 18, 14, 0.13);
-  --accent: #8a6500;
-  --fill: #f2c230;
-  --accent-ink: #14120e;
-  --accent-soft: rgba(138, 101, 0, 0.1);
-  --lit-g: #3d6a2c; --lit-v: #5b3478; --lit-r: #a3262a; --lit-p: #b8607e; --lit-w: #fbf4e2;
-  --rule-h: 1px; --rule-b: 0;
-  --tab-bg: #14120e; --tab-borda: 1px solid rgba(255, 255, 255, 0.08);
+  --tab-bg: #fffdf8; --tab-borda: 1px solid #e6dccb;
   --btn-moldura: none;
   --eyebrow-cor: var(--accent);
   --pag-borda: none;
-  --tab-ink: #f3ecdb; --tab-mudo: rgba(243, 236, 219, 0.6); --tab-ativo: #f2c230; --tab-ind: #f2c230; --tab-em: #f2c230;
-  --fundo-painel: rgba(20, 18, 14, 0.32);
-  --cal-santo: #b07c10; --cal-festa: #b3261e;
-  --grain: none;
-  --sel-bg: #f2c230; --sel-ink: #14120e;
+  --tab-ink: var(--ink); --tab-mudo: #8f8173; --tab-ativo: var(--accent); --tab-ind: var(--accent); --tab-em: var(--accent);
+  --sel-bg: var(--accent); --sel-ink: #fffdf8;
+  --fundo-painel: rgba(42, 33, 27, 0.32);
+  --cal-santo: #9a6b12; --cal-festa: #b3261e;
   color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #1d1814;
+  --bg-2: #27201b;
+  --ink: #f1e8dc;
+  --muted: #ab9c8c;
+  --line: rgba(241, 232, 220, 0.13);
+  --accent: #e0a09a;
+  --accent-ink: #fffdf8;
+  --fill: #a83a3c;
+  --accent-soft: rgba(224, 160, 154, 0.12);
+  --lit-g: #7fa65a; --lit-v: #a585cf; --lit-r: #dd6159; --lit-p: #e3a2b8; --lit-w: #f1e8dc;
+  --tab-bg: #1d1814; --tab-borda: 1px solid var(--line);
+  --tab-ink: var(--ink); --tab-mudo: var(--muted); --tab-ativo: var(--accent); --tab-ind: var(--accent); --tab-em: var(--accent);
+  --sel-bg: var(--accent); --sel-ink: #1d1814;
+  --fundo-painel: rgba(0, 0, 0, 0.45);
+  --cal-santo: #d9a94a; --cal-festa: #dd6159;
+  color-scheme: dark;
 }
 
 /* ---------- Base ---------- */
@@ -134,14 +106,16 @@ button { font: inherit; color: inherit; }
   margin: 0 0 10px;
 }
 .eyebrow .dot { color: var(--accent); }
-h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; line-height: 1.02; }
-h1 { font-size: clamp(44px, 13vw, 64px); letter-spacing: -0.01em; }
-h2 { font-size: 34px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(32px, 9vw, 44px); letter-spacing: -0.005em; }
+h2 { font-size: 27px; }
 h3 { font-size: 24px; }
-h1 em, h2 em, h3 em { color: var(--accent); }
+h1 em, h2 em, h3 em { font-style: normal; color: inherit; }
 .lead { font-family: var(--serif); font-size: 21px; line-height: 1.3; color: var(--ink); margin: 14px 0 0; }
 .muted { color: var(--muted); }
 .small { font-size: 13px; }
+.sobre { margin-top: 14px; line-height: 1.5; }
+.sobre .autor { color: var(--accent); text-decoration: none; font-weight: 700; }
 p { margin: 0 0 12px; }
 
 .rule { height: var(--rule-h); background: none; border: 0; border-top: 1px solid var(--line); border-bottom: var(--rule-b); margin: 28px 0; }
@@ -310,7 +284,7 @@ p { margin: 0 0 12px; }
 
 /* ---------- Início ---------- */
 .hero-date { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
-.hero-date .day { font-family: var(--serif); font-size: clamp(96px, 30vw, 140px); line-height: 0.82; color: var(--accent); }
+.hero-date .day { font-family: var(--serif); font-weight: 500; font-size: clamp(80px, 24vw, 116px); line-height: 0.9; color: var(--accent); }
 .hero-date .meta { text-align: right; padding-bottom: 6px; }
 .hero-date .meta .wd { font-family: var(--serif); font-size: 26px; display: block; }
 .hero-date .meta .mo { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
@@ -407,7 +381,7 @@ p { margin: 0 0 12px; }
 .of-l { font-size: 15px; line-height: 1.25; padding-bottom: 4px; }
 .of-l small { display: block; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
 .of-rec { margin-left: auto; text-align: right; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding-bottom: 4px; }
-.of-rec b { display: block; font-family: var(--serif); font-weight: 400; font-size: 28px; letter-spacing: 0; color: var(--ink); line-height: 1; }
+.of-rec b { display: block; font-family: var(--serif); font-weight: 600; font-size: 28px; letter-spacing: 0; color: var(--ink); line-height: 1; }
 .of-svg { display: block; width: 100%; max-width: 440px; height: auto; margin: 18px 0 4px; overflow: visible; }
 .of-svg .fio { fill: none; stroke: var(--muted); stroke-width: 1; }
 .of-svg .cruz path { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: square; transition: stroke 0.4s; }
@@ -540,7 +514,7 @@ p { margin: 0 0 12px; }
 .etapa .where .muted { letter-spacing: 0.08em; }
 .etapa.swap > * { animation: swap 0.42s var(--ease) both; }
 .et-mist { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
-.et-mist h2 { font-size: clamp(32px, 9vw, 44px); line-height: 1.04; }
+.et-mist h2 { font-size: clamp(26px, 7.5vw, 34px); line-height: 1.15; }
 .et-mist p { margin: 8px 0 0; font-family: var(--serif); font-style: italic; font-size: 17px; }
 .et-or { padding: 18px 0; border-bottom: 1px solid var(--line); }
 .et-or:last-child { border-bottom: 0; }
@@ -618,7 +592,7 @@ p { margin: 0 0 12px; }
 .dia-view { touch-action: pan-y; }
 .dv-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 26px; }
 .dv-nav { display: flex; gap: 8px; }
-.dv-nome { font-size: clamp(36px, 10vw, 52px); line-height: 1.02; }
+.dv-nome { font-size: clamp(28px, 8vw, 40px); line-height: 1.15; }
 .dv-dica { text-align: center; font-size: 12px; letter-spacing: 0.04em; color: var(--muted); margin-top: 34px; }
 @media (hover: hover) { .dv-dica { display: none; } }
 
@@ -746,7 +720,7 @@ p { margin: 0 0 12px; }
   .conta-painel .cp-x { display: none; }
   .cp-fundo { display: none; }
   .conta-painel:not(.tem) .cp-nav { display: none; }
-  h1 { font-size: 76px; }
+  h1 { font-size: 52px; }
   .cd { height: 86px; justify-content: flex-start; align-items: flex-start; padding: 10px 8px 8px; gap: 6px; }
   .cd .marca { width: 22px; }
   .cd .cs {
@@ -763,8 +737,8 @@ p { margin: 0 0 12px; }
 .tabbar .brand em { color: var(--tab-em); }
 
 /* ---------- Legibilidade e cara de aplicativo ----------
-   A fonte desenhada (Instrument Serif) fica para títulos e números grandes.
-   O resto usa a fonte limpa (Archivo), e o que é tocável tem forma de botão. */
+   A serifa (Lora) fica para títulos e números grandes.
+   O resto usa a fonte limpa (Source Sans 3), e o que é tocável tem forma de botão. */
 :root { --tocavel: 14px; }
 
 /* texto de leitura */
@@ -793,7 +767,7 @@ h3 { font-family: var(--sans); font-weight: 600; font-size: 20px; line-height: 1
 .leituras li.ev .ref { font-size: 19px; font-weight: 600; }
 .cd .cn { font-family: var(--sans); font-size: 17px; font-weight: 500; }
 .campo { font-family: var(--sans); font-size: 20px; border-radius: 12px; }
-.eyebrow { font-size: 12px; letter-spacing: 0.1em; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
 
 /* o que se toca parece botão */
 .btn { border-radius: var(--tocavel); text-transform: none; letter-spacing: 0; font-size: 16px; min-height: 54px; }
@@ -844,7 +818,7 @@ h3 { font-family: var(--sans); font-weight: 600; font-size: 20px; line-height: 1
 .mist-set .steps li { padding: 14px 0; }
 
 /* ---------- A Cela ---------- */
-.cela-q { font-family: var(--serif); font-size: 30px; line-height: 1.22; font-weight: 400; margin: 10px 0 0; text-wrap: balance; }
+.cela-q { font-family: var(--serif); font-size: 25px; line-height: 1.3; font-weight: 500; margin: 10px 0 0; text-wrap: balance; }
 .cela-resposta { margin-top: 22px; }
 .cela-resposta .lbl { display: block; margin-bottom: 8px; }
 .cela-despedida { margin-top: 18px; padding: 18px; border: 1px solid var(--line); border-radius: 14px; }
@@ -860,3 +834,7 @@ h3 { font-family: var(--sans); font-weight: 600; font-size: 20px; line-height: 1
 .cela-d { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .cela-p { font-family: var(--serif); font-size: 17px; line-height: 1.3; }
 .cela-n { font-size: 14px; color: var(--muted); white-space: pre-wrap; }
+
+/* papel e vinho: mês do calendário numa linha só */
+.cal-mes { font-size: 25px; white-space: nowrap; text-align: center; }
+.cal-mes em { color: var(--muted); font-weight: 500; }

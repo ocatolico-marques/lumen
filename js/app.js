@@ -7,7 +7,8 @@ import { dia, data, hojeNum, iso, deIso, GRAUS, CORES, leiturasDo } from './litu
 import { contaDisponivel, pushDisponivel, ligarConta, aoMudar, estado as estadoConta, enviarCodigo, confirmarCodigo, sair as sairConta, apagarConta, criarCofre, abrirCofre, esquecerCofre, sincronizar, ativarPush, desativarPush, atualizarHoraPush, mensagemDeErro } from './conta.js';
 
 // ---------- Armazenamento local (nada sai do aparelho) ----------
-const temaAtual = () => { try { return localStorage.getItem('lumen.theme') || 'auto'; } catch (e) { return 'auto'; } };
+// Claro (papel) é o padrão; o antigo "automático" vira claro.
+const temaAtual = () => { try { return localStorage.getItem('lumen.theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; } };
 
 const store = {
   setQuieto(k, v) { try { localStorage.setItem('lumen.' + k, JSON.stringify(v)); } catch (e) {} },
@@ -35,6 +36,9 @@ const ICON_ARROW = '<svg class="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 
 const ICON_BACK = '<svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
 const ICON_FWD = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const ICON_TICK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+// Quem chega pelo Instagram precisa saber, em uma frase, o que é o Lumen e quem fez.
+const SOBRE = 'O Lumen é um app católico gratuito para se preparar para a confissão, rezar o terço e acompanhar o dia da Igreja. Feito por <a class="autor" href="https://www.instagram.com/ocatolico.marques/" target="_blank" rel="noopener">@ocatolico.marques</a>.';
 
 const DIAS = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
@@ -122,6 +126,7 @@ function telaInicio() {
       <span class="meta"><span class="wd">${DIAS[d.getDay()]}</span><span class="mo">${MESES[d.getMonth()]} ${d.getFullYear()}</span></span>
     </div>
     <p ${rc('lit-line')}><span class="lc lc-${L.cor}"></span>${L.titulo}</p>
+    <p ${rc('sobre muted small')}>${SOBRE}</p>
     <hr ${rc('rule')}>
     ${avisosHTML(dias) ? `<div ${rc('avisos')}>${avisosHTML(dias)}</div>` : ''}
     <p ${r()}><span class="eyebrow">Confissão</span></p>
@@ -163,6 +168,7 @@ function telaExames() {
     <h1 ${r()}>Exame de <em>consciência</em></h1>
     <p ${rc('lead')}>Escolha um exame, marque o que reconhece, e leve a lista para a confissão.</p>
     <p ${rc('muted small')} style="margin-top:12px">Tudo o que você marca fica apenas neste aparelho. Não há conta, servidor nem envio de dados.</p>
+    <p ${rc('sobre muted small')}>${SOBRE}</p>
     <hr ${rc('rule')}>
     <ul ${rc('rows')}>
       ${EXAMES.map((e, i) => `
@@ -1259,26 +1265,26 @@ function quebrar(x, texto, larg) {
 }
 
 async function desenharCard(tipo, dados) {
-  const SERIF = '"Instrument Serif", "Times New Roman", serif';
-  const SANS = 'Archivo, system-ui, sans-serif';
-  await Promise.all(['400 100px "Instrument Serif"', 'italic 400 100px "Instrument Serif"', '600 40px Archivo', '400 40px Archivo'].map((f) => document.fonts.load(f).catch(() => {})));
+  const SERIF = 'Lora, Georgia, serif';
+  const SANS = '"Source Sans 3", system-ui, sans-serif';
+  await Promise.all(['600 100px Lora', 'italic 500 100px Lora', '600 40px "Source Sans 3"', '400 40px "Source Sans 3"'].map((f) => document.fonts.load(f).catch(() => {})));
   const W = 1080, H = 1920;
   const c = document.createElement('canvas');
   c.width = W; c.height = H;
   const x = c.getContext('2d');
-  const OURO = '#f2c230', TINTA = '#f1ead8', MUDO = '#9a917c', FUNDO = '#0d0c0a';
+  const OURO = '#8a2a2b', TINTA = '#2a211b', MUDO = '#74675b', FUNDO = '#f6f1e8';
   const espaco = (px) => { if ('letterSpacing' in x) x.letterSpacing = `${px}px`; };
 
   x.fillStyle = FUNDO; x.fillRect(0, 0, W, H);
-  x.strokeStyle = 'rgba(241,234,216,0.16)'; x.lineWidth = 2; x.strokeRect(54, 54, W - 108, H - 108);
+  x.strokeStyle = 'rgba(42,33,27,0.16)'; x.lineWidth = 2; x.strokeRect(54, 54, W - 108, H - 108);
 
   // marca
   x.textAlign = 'left'; x.textBaseline = 'alphabetic';
-  x.font = `400 104px ${SERIF}`; const wLu = x.measureText('Lu').width;
-  x.font = `italic 400 104px ${SERIF}`; const wMen = x.measureText('men').width;
+  x.font = `600 104px ${SERIF}`; const wLu = x.measureText('Lu').width;
+  x.font = `italic 500 104px ${SERIF}`; const wMen = x.measureText('men').width;
   const x0 = (W - wLu - wMen) / 2;
-  x.font = `400 104px ${SERIF}`; x.fillStyle = TINTA; x.fillText('Lu', x0, 230);
-  x.font = `italic 400 104px ${SERIF}`; x.fillStyle = OURO; x.fillText('men', x0 + wLu, 230);
+  x.font = `600 104px ${SERIF}`; x.fillStyle = TINTA; x.fillText('Lu', x0, 230);
+  x.font = `italic 500 104px ${SERIF}`; x.fillStyle = OURO; x.fillText('men', x0 + wLu, 230);
 
   x.textAlign = 'center';
   const rotulo = (t, y, cor = MUDO, px = 34) => { x.font = `600 ${px}px ${SANS}`; x.fillStyle = cor; espaco(8); x.fillText(t.toUpperCase(), W / 2 + 4, y); espaco(0); };
@@ -1286,8 +1292,8 @@ async function desenharCard(tipo, dados) {
   if (tipo === 'ofensiva') {
     const { seq, total, recorde } = dados;
     rotulo('Ofensiva do terço', 520);
-    x.font = `400 560px ${SERIF}`; x.fillStyle = OURO; x.fillText(String(seq), W / 2, 1040);
-    x.font = `400 86px ${SERIF}`; x.fillStyle = TINTA; x.fillText(seq === 1 ? 'dia seguido rezando' : 'dias seguidos rezando', W / 2, 1160);
+    x.font = `600 560px ${SERIF}`; x.fillStyle = OURO; x.fillText(String(seq), W / 2, 1040);
+    x.font = `600 86px ${SERIF}`; x.fillStyle = TINTA; x.fillText(seq === 1 ? 'dia seguido rezando' : 'dias seguidos rezando', W / 2, 1160);
 
     // o terço da ofensiva (mesmo desenho do app)
     const s = 2.7, ox = (W - 320 * s) / 2, oy = 1400;
@@ -1305,23 +1311,23 @@ async function desenharCard(tipo, dados) {
     }
     x.beginPath(); x.arc(X(296), oy, 10.5 * s, 0, Math.PI * 2);
     x.fillStyle = FUNDO; x.fill();
-    x.fillStyle = completa ? OURO : 'rgba(242,194,48,0.14)'; x.fill();
+    x.fillStyle = completa ? OURO : 'rgba(138,42,43,0.12)'; x.fill();
     x.lineWidth = 4; x.strokeStyle = OURO; x.stroke();
 
-    x.font = `italic 400 58px ${SERIF}`; x.fillStyle = MUDO;
+    x.font = `italic 500 58px ${SERIF}`; x.fillStyle = MUDO;
     x.fillText(`${total} ${total === 1 ? 'terço rezado' : 'terços rezados'}${recorde > seq ? ` · recorde de ${recorde}` : ''}`, W / 2, 1600);
   } else {
     const { dataTxt, grau, nome, bio } = dados;
     rotulo(dataTxt, 470);
     rotulo(grau, 540, OURO, 32);
     let tam = 150, linhas;
-    do { x.font = `400 ${tam}px ${SERIF}`; linhas = quebrar(x, nome, W - 220); tam -= 8; } while (linhas.length > 4 && tam > 80);
+    do { x.font = `600 ${tam}px ${SERIF}`; linhas = quebrar(x, nome, W - 220); tam -= 8; } while (linhas.length > 4 && tam > 80);
     tam += 8;
     x.fillStyle = TINTA;
     linhas.forEach((l, i) => x.fillText(l, W / 2, 720 + i * tam * 1.02));
     const yBio = 720 + linhas.length * tam * 1.02 + 40;
     x.strokeStyle = 'rgba(241,234,216,0.2)'; x.lineWidth = 2; x.beginPath(); x.moveTo(W / 2 - 60, yBio); x.lineTo(W / 2 + 60, yBio); x.stroke();
-    x.font = `400 50px ${SERIF}`; x.fillStyle = MUDO;
+    x.font = `600 50px ${SERIF}`; x.fillStyle = MUDO;
     const lb = quebrar(x, bio, W - 240).slice(0, 7);
     if (lb.length === 7 && quebrar(x, bio, W - 240).length > 7) lb[6] = lb[6].replace(/[ ,.;:]*\S*$/, '…');
     lb.forEach((l, i) => x.fillText(l, W / 2, yBio + 90 + i * 70));
@@ -1445,9 +1451,9 @@ function renderConta() {
 
 // ---------- Mais ----------
 function aplicarTema(t) {
-  if (t === 'auto') document.documentElement.removeAttribute('data-theme');
-  else document.documentElement.setAttribute('data-theme', t);
-  const bg = getComputedStyle(document.body).getPropertyValue('--bg').trim() || '#0d0c0a';
+  if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  else document.documentElement.removeAttribute('data-theme');
+  const bg = getComputedStyle(document.body).getPropertyValue('--bg').trim() || '#f6f1e8';
   document.getElementById('meta-theme').setAttribute('content', bg);
 }
 
@@ -1463,9 +1469,8 @@ function telaMais() {
     <div ${rc('setting')}>
       <span class="lbl">Aparência</span>
       <div class="choices">
-        <button class="choice" data-tema="auto" aria-pressed="${tema === 'auto'}">Automático</button>
-        <button class="choice" data-tema="dark" aria-pressed="${tema === 'dark'}">Escuro</button>
         <button class="choice" data-tema="light" aria-pressed="${tema === 'light'}">Claro</button>
+        <button class="choice" data-tema="dark" aria-pressed="${tema === 'dark'}">Escuro</button>
       </div>
     </div>
     <div ${rc('setting')}>

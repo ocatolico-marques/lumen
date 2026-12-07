@@ -5,7 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Lumen</title>
   <meta name="description" content="Exame de consciência, terço e calendário dos santos, na palma da mão. Tudo fica no seu celular.">
-  <meta name="theme-color" content="#0d0c0a" id="meta-theme">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lumen">
+  <meta property="og:title" content="Lumen · exame de consciência e terço">
+  <meta property="og:description" content="App católico gratuito: exame de consciência para levar à confissão, terço guiado e o calendário da Igreja. Feito por @ocatolico.marques.">
+  <meta property="og:url" content="https://ocatolico-marques.github.io/lumen/">
+  <meta property="og:image" content="https://ocatolico-marques.github.io/lumen/icons/icon-512.png">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#f6f1e8" id="meta-theme">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -15,14 +23,14 @@
   <meta name="apple-mobile-web-app-title" content="Lumen">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script>
     // Aplica o tema antes de pintar, para não piscar.
     (function () {
-      var t = 'auto';
-      try { t = localStorage.getItem('lumen.theme') || 'auto'; } catch (e) {}
-      if (t !== 'auto') document.documentElement.setAttribute('data-theme', t);
+      var t = 'light';
+      try { t = localStorage.getItem('lumen.theme') || 'light'; } catch (e) {}
+      if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
     })();
   </script>
 </head>
