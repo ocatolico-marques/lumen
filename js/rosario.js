@@ -109,9 +109,13 @@ export function rosarioSVG() {
       const [x2, y2] = pos[it.id.replace(/-4$/, '-5')];
       const mx = (x + x2) / 2, my = (y + y2) / 2;
       const topo = my < CY - RY * 0.8;
+      // as duas dezenas de baixo ficam lado a lado: o rótulo vai por fora do laço para não se encostarem
+      const baixo = my > CY + RY * 0.5;
       rot = topo
         ? txt(mx, my + 36, ['Ave-Maria', '× 10'], 'middle', 'lb dz')
-        : txt(mx - dir * 14, my - 2, ['Ave-Maria', '× 10'], dir > 0 ? 'end' : 'start', 'lb dz');
+        : baixo
+          ? txt(mx + dir * 14, my - 2, ['Ave-Maria', '× 10'], dir > 0 ? 'start' : 'end', 'lb dz')
+          : txt(mx - dir * 14, my - 2, ['Ave-Maria', '× 10'], dir > 0 ? 'end' : 'start', 'lb dz');
     }
     contas += conta(it.id, x, y, it.w > 1, rot);
   });
