@@ -1371,7 +1371,7 @@ function renderConta() {
   const erro = (t) => `<p class="erro" role="alert">${esc(t)}</p>`;
 
   if (!contaDisponivel()) {
-    $box.innerHTML = `${cab}<p class="muted">Em breve você poderá criar uma conta para levar a ofensiva para outros aparelhos e receber lembretes de oração no celular. Sem conta, tudo continua funcionando como hoje.</p>`;
+    $box.remove(); // sem servidor configurado, a seção de conta não aparece
     return;
   }
 
@@ -1474,13 +1474,6 @@ function telaMais() {
       </div>
     </div>
     <div ${rc('setting')}>
-      <span class="lbl">Língua do aplicativo</span>
-      <div class="choices">
-        <button class="choice" aria-pressed="true">Português</button>
-        <button class="choice" disabled>Inglês · em breve</button>
-      </div>
-    </div>
-    <div ${rc('setting')}>
       <span class="lbl">Línguas da oração</span>
       <p class="muted small">A principal aparece primeiro. Dentro do terço, você alterna entre as duas.</p>
       <p class="eyebrow" style="margin-top:14px">Principal</p>
@@ -1534,16 +1527,12 @@ function telaMais() {
     </div>` : ''}
     <div ${rc('setting')}>
       <span class="lbl">Privacidade</span>
-      <p class="muted">Sem conta, o Lumen não tem servidor${contagemConfigurada() ? '' : ' nem rastreamento'}: tudo fica só neste aparelho e pode ser apagado a qualquer momento.${contagemConfigurada() ? ' Só contamos, de forma anônima, quais telas são abertas, sem cookies e sem identificar você.' : ''} Com conta, a ofensiva e os ajustes ficam no servidor (as respostas da Cela ficam só neste aparelho); a lista de confissão e as anotações vão cifradas com a senha do cofre, e ninguém além de você consegue lê-las. Você pode apagar a conta e tudo a qualquer hora.</p>
+      <p class="muted">${contaDisponivel() ? 'Sem conta, o Lumen' : 'O Lumen'} não tem servidor${contagemConfigurada() ? '' : ' nem rastreamento'}: tudo fica só neste aparelho e pode ser apagado a qualquer momento.${contagemConfigurada() ? ' Só contamos, de forma anônima, quais telas são abertas, sem cookies e sem identificar você.' : ''}${contaDisponivel() ? ' Com conta, a ofensiva e os ajustes ficam no servidor (as respostas da Cela ficam só neste aparelho); a lista de confissão e as anotações vão cifradas com a senha do cofre, e ninguém além de você consegue lê-las. Você pode apagar a conta e tudo a qualquer hora.' : ''}</p>
       <button class="btn ghost" id="apagar" style="margin-top:6px">Apagar todos os meus dados</button>
     </div>
     <div ${rc('setting')}>
       <span class="lbl">Instalar no celular</span>
       <p class="muted">No iPhone: toque em Compartilhar e depois em “Adicionar à Tela de Início”. No Android: menu do navegador e “Instalar app”.</p>
-    </div>
-    <div ${rc('setting')}>
-      <span class="lbl">Em breve</span>
-      <p class="muted">O jogo diário do santo.</p>
     </div>
     <p ${rc('muted small')} style="margin-top:24px">As referências das leituras seguem o Lecionário da Missa, a partir das tabelas do Pe. Felix Just, S.J., em <a href="https://catholic-resources.org/Lectionary/" target="_blank" rel="noopener">catholic-resources.org</a>.</p>
     <p ${rc('muted small')}>O calendário segue o Calendário Romano Geral e o próprio do Brasil, com as solenidades transferidas para o domingo como é costume aqui.</p>
