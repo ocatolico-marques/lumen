@@ -182,7 +182,6 @@ function telaExames() {
       <li><a class="row" href="#/lista"><span class="body"><span class="title">Minha lista</span><span class="sub">${n ? `${n} ${n === 1 ? 'item marcado' : 'itens marcados'}` : 'Vazia por enquanto'}</span></span>${ICON_ARROW}</a></li>
       <li><a class="row" href="#/como"><span class="body"><span class="title">Como se confessar</span><span class="sub">O passo a passo e o ato de contrição</span></span>${ICON_ARROW}</a></li>
     </ul>
-    <p ${rc('muted small')} style="margin-top:28px">Exames de outras tradições e escolas de espiritualidade virão em breve.</p>
   `);
 }
 
