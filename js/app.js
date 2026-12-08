@@ -37,8 +37,8 @@ const ICON_BACK = '<svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></
 const ICON_FWD = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const ICON_TICK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
-// Quem chega pelo Instagram precisa saber, em uma frase, o que é o Lumen e quem fez.
-const SOBRE = 'O Lumen é um app católico gratuito para se preparar para a confissão, rezar o terço e acompanhar o dia da Igreja. Feito por <a class="autor" href="https://www.instagram.com/ocatolico.marques/" target="_blank" rel="noopener">@ocatolico.marques</a>.';
+// Quem chega pelo Instagram precisa saber, em uma frase, o que é o Luz e Cruz e quem fez.
+const SOBRE = 'O Luz e Cruz é um app católico gratuito para se preparar para a confissão, rezar o terço e acompanhar o dia da Igreja. Feito por <a class="autor" href="https://www.instagram.com/ocatolico.marques/" target="_blank" rel="noopener">@ocatolico.marques</a>.';
 
 const DIAS = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
@@ -114,13 +114,13 @@ function telaInicio() {
   const atrasada = ivConf && dias !== null && dias >= ivConf;
   let conf;
   if (dias === null) {
-    conf = `<p class="lead">Quando foi a sua última confissão? Marque no fim do exame e o Lumen te lembra.</p>`;
+    conf = `<p class="lead">Quando foi a sua última confissão? Marque no fim do exame e o Luz e Cruz te lembra.</p>`;
   } else {
     conf = `<div class="counter${atrasada ? ' atrasada' : ''}"><span class="big">${dias}</span><span class="lbl">${dias === 1 ? 'dia' : 'dias'} desde a última confissão</span></div>`;
   }
 
   render(`
-    <p ${r()}><span class="eyebrow">Lumen <span class="dot">·</span> hoje</span></p>
+    <p ${r()}><span class="eyebrow">Luz e Cruz <span class="dot">·</span> hoje</span></p>
     <div ${rc('hero-date')}>
       <span class="day">${d.getDate()}</span>
       <span class="meta"><span class="wd">${DIAS[d.getDay()]}</span><span class="mo">${MESES[d.getMonth()]} ${d.getFullYear()}</span></span>
@@ -505,6 +505,7 @@ function ofensivaHTML(of) {
       <p class="of-estado">${estado}</p>
       ${meta ? `<p class="muted small">${of.seq > 0 ? `${dezena}ª dezena · ` : ''}próxima meta: ${meta} dias${of.seq > 0 ? ` (faltam ${meta - of.seq})` : ''}</p>` : ''}
       ${of.seq > 0 ? `<button class="btn ghost block" data-card-of style="margin-top:16px">Compartilhar minha ofensiva</button>` : ''}
+      ${rezadosHoje().length ? `<button class="btn ghost block" data-card-terco="${rezadosHoje().slice(-1)[0]}" style="margin-top:10px">Compartilhar o terço de hoje</button>` : ''}
     </div>`;
 }
 
@@ -581,7 +582,7 @@ function telaTerco() {
     </ul>
   `);
   const $const = $view.querySelector('.constancia');
-  $const.addEventListener('click', (e) => { if (e.target.closest('[data-card-of]')) cardOfensiva(); });
+  $const.addEventListener('click', (e) => { if (e.target.closest('[data-card-of]')) adesivoOfensiva(); else if (e.target.closest('[data-card-terco]')) adesivoTerco(e.target.closest('[data-card-terco]').dataset.cardTerco); });
 
   const marcarFeitos = () => {
     const feitos = rezadosHoje();
@@ -889,17 +890,19 @@ function telaRezar(conjunto) {
       <div class="absolvo">
         <svg class="cross" viewBox="0 0 54 80"><path d="M27 2v76M6 24h42"/></svg>
         <h2 class="rise" style="--i:3;margin-top:22px">${rosario ? 'Rosário' : 'Terço'} <em>rezado</em>.</h2>
-        <p class="lead rise" style="--i:4">${feitos === 1 ? 'O primeiro terço rezado com o Lumen.' : `${feitos} terços rezados com o Lumen.`}</p>
+        <p class="lead rise" style="--i:4">${feitos === 1 ? 'O primeiro terço rezado com o Luz e Cruz.' : `${feitos} terços rezados com o Luz e Cruz.`}</p>
         <div class="of-final rise" style="--i:6">
           ${ofensivaSVG(of)}
           <p class="of-final-t">${subiu ? (of.seq === 1 ? 'Primeira conta acesa. Sua ofensiva começou.' : `Ofensiva de ${of.seq} dias${meta ? ' · nova meta!' : ''}`) : `Ofensiva de ${of.seq} ${of.seq === 1 ? 'dia' : 'dias'} mantida.`}</p>
         </div>
         <div class="rise" style="--i:7;margin-top:26px;display:grid;gap:10px">
-          <button class="btn solid block" data-card-of>Compartilhar minha ofensiva</button>
+          <button class="btn solid block" data-card-terco="${rosario ? 'rosario' : conjunto}">Compartilhar terço rezado</button>
+          <button class="btn ghost block" data-card-of>Compartilhar minha ofensiva</button>
           <a class="btn block" href="#/">Voltar ao início</a>
         </div>
       </div>`;
-    $view.querySelector('[data-card-of]').addEventListener('click', cardOfensiva);
+    $view.querySelector('[data-card-of]').addEventListener('click', adesivoOfensiva);
+    $view.querySelector('[data-card-terco]').addEventListener('click', (e) => adesivoTerco(e.currentTarget.dataset.cardTerco));
     window.scrollTo(0, 0);
   }
 
@@ -1185,7 +1188,7 @@ function baixarEvento({ nome, titulo, descricao, inicio, repete }) {
   const agora = new Date();
   const utc = `${agora.getUTCFullYear()}${p2(agora.getUTCMonth() + 1)}${p2(agora.getUTCDate())}T${p2(agora.getUTCHours())}${p2(agora.getUTCMinutes())}00Z`;
   const linhas = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Lumen//PT', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Luz e Cruz//PT', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
     `UID:${nome}-${inicio.getTime()}@lumen`, `DTSTAMP:${utc}`,
     `DTSTART:${icsData(inicio)}`, `DTEND:${icsData(fim)}`,
     ...(repete ? ['RRULE:FREQ=DAILY'] : []),
@@ -1224,7 +1227,7 @@ function agendarAvisos() {
   avisoTimer = [];
   if (typeof Notification === 'undefined' || Notification.permission !== 'granted' || !navigator.serviceWorker) return;
   const avisos = [
-    { chave: 'lembreHora', feito: () => rezadosHoje().length, titulo: 'Hora do terço', corpo: 'Um momento de oração com o Lumen.', tag: 'lumen-terco' },
+    { chave: 'lembreHora', feito: () => rezadosHoje().length, titulo: 'Hora do terço', corpo: 'Um momento de oração com o Luz e Cruz.', tag: 'lumen-terco' },
     { chave: 'celaHora', feito: () => celaFeitas()[hojeKey()], titulo: 'A Cela', corpo: 'Hora do exame da noite: uma pergunta, cinco minutos.', tag: 'lumen-cela' },
   ];
   avisos.forEach((a) => {
@@ -1280,11 +1283,11 @@ async function desenharCard(tipo, dados) {
 
   // marca
   x.textAlign = 'left'; x.textBaseline = 'alphabetic';
-  x.font = `600 104px ${SERIF}`; const wLu = x.measureText('Lu').width;
-  x.font = `italic 500 104px ${SERIF}`; const wMen = x.measureText('men').width;
+  x.font = `600 104px ${SERIF}`; const wLu = x.measureText('Luz e ').width;
+  x.font = `italic 500 104px ${SERIF}`; const wMen = x.measureText('Cruz').width;
   const x0 = (W - wLu - wMen) / 2;
-  x.font = `600 104px ${SERIF}`; x.fillStyle = TINTA; x.fillText('Lu', x0, 230);
-  x.font = `italic 500 104px ${SERIF}`; x.fillStyle = OURO; x.fillText('men', x0 + wLu, 230);
+  x.font = `600 104px ${SERIF}`; x.fillStyle = TINTA; x.fillText('Luz e ', x0, 230);
+  x.font = `italic 500 104px ${SERIF}`; x.fillStyle = OURO; x.fillText('Cruz', x0 + wLu, 230);
 
   x.textAlign = 'center';
   const rotulo = (t, y, cor = MUDO, px = 34) => { x.font = `600 ${px}px ${SANS}`; x.fillStyle = cor; espaco(8); x.fillText(t.toUpperCase(), W / 2 + 4, y); espaco(0); };
@@ -1334,7 +1337,7 @@ async function desenharCard(tipo, dados) {
   }
 
   // rodapé
-  x.fillStyle = TINTA; x.font = `600 34px ${SANS}`; espaco(6); x.fillText('REZE COM O LUMEN', W / 2 + 3, 1780); espaco(0);
+  x.fillStyle = TINTA; x.font = `600 34px ${SANS}`; espaco(6); x.fillText('REZE COM O LUZ E CRUZ', W / 2 + 3, 1780); espaco(0);
   x.font = `400 32px ${SANS}`; x.fillStyle = MUDO; x.fillText('ocatolico-marques.github.io/lumen', W / 2, 1836);
   return c;
 }
@@ -1344,8 +1347,85 @@ async function cardOfensiva() {
   if (of.seq < 1) return toast('Reze o terço para acender a primeira conta');
   toast('Preparando o card…');
   const c = await desenharCard('ofensiva', { seq: of.seq, total: store.get('tercosRezados', 0), recorde: of.recorde });
-  const r = await compartilharImagem(c, `lumen-ofensiva-${of.seq}`, `Ofensiva de ${of.seq} ${of.seq === 1 ? 'dia' : 'dias'} rezando o terço, com o Lumen.`);
+  const r = await compartilharImagem(c, `lumen-ofensiva-${of.seq}`, `Ofensiva de ${of.seq} ${of.seq === 1 ? 'dia' : 'dias'} rezando o terço, com o Luz e Cruz.`);
   if (r === 'baixado') toast('Card salvo no seu aparelho');
+}
+
+// ---------- Adesivos transparentes (estilo Strava) ----------
+// Só a parte branca, sobre fundo transparente: a pessoa põe por cima de qualquer foto no story.
+async function desenharAdesivo(tipo, dados) {
+  const F = 'Inter, "Source Sans 3", system-ui, sans-serif';
+  await Promise.all(['500 40px Inter', '700 40px Inter'].map((f) => document.fonts.load(f).catch(() => {})));
+  const W = 1080, H = 1350;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.strokeStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  x.shadowColor = 'rgba(0,0,0,0.18)'; x.shadowBlur = 10;
+  const rot = (t, y) => { x.font = `500 40px ${F}`; x.globalAlpha = 0.92; x.fillText(t, W / 2, y); x.globalAlpha = 1; };
+  const val = (t, y, px = 96) => { x.font = `700 ${px}px ${F}`; if ('letterSpacing' in x) x.letterSpacing = `${-px * 0.02}px`; x.fillText(t, W / 2, y); if ('letterSpacing' in x) x.letterSpacing = '0px'; };
+  const marca = (y) => {
+    x.font = `700 40px ${F}`; const w = x.measureText('Luz e Cruz').width; const x0 = W / 2 - (w + 34) / 2;
+    x.lineWidth = 7; x.lineCap = 'butt'; x.beginPath(); x.moveTo(x0 + 11, y - 40); x.lineTo(x0 + 11, y + 4); x.moveTo(x0, y - 27); x.lineTo(x0 + 22, y - 27); x.stroke();
+    x.textAlign = 'left'; x.fillText('Luz e Cruz', x0 + 34, y); x.textAlign = 'center';
+  };
+  if (tipo === 'ofensiva') {
+    const { seq, total, dias } = dados;
+    rot('Ofensiva', 330); val(`${seq} ${seq === 1 ? 'dia' : 'dias'}`, 430);
+    rot('Terços rezados', 540); val(String(total), 640);
+    const bw = 26, gap = 18, x0 = W / 2 - (dias.length * bw + (dias.length - 1) * gap) / 2;
+    dias.forEach((d, i) => {
+      const bx = x0 + i * (bw + gap); const h = d ? 80 : 14; const by = 790 - h;
+      x.globalAlpha = d ? 1 : 0.55; x.beginPath(); x.roundRect(bx, by, bw, h, bw / 2); x.fill(); x.globalAlpha = 1;
+    });
+    x.globalAlpha = 0.75; x.font = `500 36px ${F}`; x.fillText('últimos 14 dias', W / 2, 850); x.globalAlpha = 1;
+    marca(980);
+  } else {
+    const { titulo, dezenas, aves } = dados;
+    // o terço como um trajeto: linha fina contínua e contas sólidas
+    const cx = W / 2, cy = 300, rx = 150, ry = 180, N = 60, s = 1;
+    x.lineWidth = 3; x.globalAlpha = 0.8; x.beginPath();
+    for (let i = 0; i <= N; i++) { const a = Math.PI / 2 + 2 * Math.PI * i / N; const px = cx + rx * Math.cos(a), py = cy + ry * Math.sin(a); i ? x.lineTo(px, py) : x.moveTo(px, py); }
+    x.stroke(); x.globalAlpha = 1;
+    for (let i = 1; i < N; i++) { const a = Math.PI / 2 + 2 * Math.PI * i / N; x.beginPath(); x.arc(cx + rx * Math.cos(a), cy + ry * Math.sin(a), i % 12 === 0 ? 9 : 5, 0, Math.PI * 2); x.fill(); }
+    const by = cy + ry;
+    x.lineWidth = 4; x.beginPath(); x.arc(cx, by, 13, 0, Math.PI * 2); x.stroke();
+    x.lineWidth = 3; x.globalAlpha = 0.8; x.beginPath(); x.moveTo(cx, by + 13); x.lineTo(cx, by + 82); x.stroke(); x.globalAlpha = 1;
+    x.beginPath(); x.arc(cx, by + 38, 9, 0, Math.PI * 2); x.fill();
+    x.lineWidth = 7; x.lineCap = 'round'; x.beginPath(); x.moveTo(cx, by + 76); x.lineTo(cx, by + 134); x.moveTo(cx - 18, by + 95); x.lineTo(cx + 18, by + 95); x.stroke(); x.lineCap = 'butt';
+    rot(dados.rotulo, 720);
+    let px = 84; x.font = `700 ${px}px ${F}`; while (x.measureText(titulo).width > W - 120 && px > 50) { px -= 4; x.font = `700 ${px}px ${F}`; }
+    val(titulo, 810, px);
+    x.textAlign = 'center';
+    const col = (dx, l, v) => { x.font = `500 38px ${F}`; x.globalAlpha = 0.92; x.fillText(l, W / 2 + dx, 910); x.globalAlpha = 1; x.font = `700 76px ${F}`; x.fillText(v, W / 2 + dx, 990); };
+    col(-150, 'Dezenas', String(dezenas)); col(150, 'Ave-Marias', String(aves));
+    marca(1110);
+  }
+  return c;
+}
+
+function ultimosDias(n = 14) {
+  const d = diario(); const out = []; const dia = new Date(); dia.setDate(dia.getDate() - (n - 1));
+  for (let i = 0; i < n; i++) { out.push(!!d[chaveDia(dia)]); dia.setDate(dia.getDate() + 1); }
+  return out;
+}
+
+async function adesivoOfensiva() {
+  const of = ofensiva(diario());
+  if (of.seq < 1) return toast('Reze o terço para começar a sua ofensiva');
+  toast('Preparando o adesivo…');
+  const c = await desenharAdesivo('ofensiva', { seq: of.seq, total: store.get('tercosRezados', 0), dias: ultimosDias() });
+  const r = await compartilharImagem(c, `luz-e-cruz-ofensiva-${of.seq}`, `Ofensiva de ${of.seq} ${of.seq === 1 ? 'dia' : 'dias'} rezando o terço.`);
+  if (r === 'baixado') toast('Adesivo salvo no seu aparelho');
+}
+
+async function adesivoTerco(conjunto) {
+  const rosario = conjunto === 'rosario';
+  toast('Preparando o adesivo…');
+  const c = await desenharAdesivo('terco', rosario
+    ? { rotulo: 'Rosário', titulo: 'Rosário completo', dezenas: 20, aves: 203 }
+    : { rotulo: 'Terço', titulo: MISTERIOS[conjunto].pt, dezenas: 5, aves: 53 });
+  const r = await compartilharImagem(c, `luz-e-cruz-${rosario ? 'rosario' : 'terco'}`, rosario ? 'Rezei o Rosário.' : `Rezei o terço: ${MISTERIOS[conjunto].pt}.`);
+  if (r === 'baixado') toast('Adesivo salvo no seu aparelho');
 }
 
 async function cardSanto(n) {
@@ -1359,7 +1439,7 @@ async function cardSanto(n) {
     nome: c0.n,
     bio: c0.b,
   });
-  const r = await compartilharImagem(c, `lumen-${iso(n)}`, `${c0.n}. Calendário dos santos no Lumen.`);
+  const r = await compartilharImagem(c, `lumen-${iso(n)}`, `${c0.n}. Calendário dos santos no Luz e Cruz.`);
   if (r === 'baixado') toast('Card salvo no seu aparelho');
 }
 
@@ -1411,7 +1491,7 @@ function renderConta() {
 
     const quando = st.sincronizadoEm ? new Date(st.sincronizadoEm).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : 'ainda não';
     const cofre = st.cofre === 'sem'
-      ? `<p class="muted small">Para guardar a lista de confissão e as anotações na conta, crie uma <b>senha do cofre</b>. Ela cifra tudo neste aparelho, e ninguém consegue ler sem ela, nem o Lumen. Se você esquecer a senha, essa parte não pode ser recuperada.</p>
+      ? `<p class="muted small">Para guardar a lista de confissão e as anotações na conta, crie uma <b>senha do cofre</b>. Ela cifra tudo neste aparelho, e ninguém consegue ler sem ela, nem o Luz e Cruz. Se você esquecer a senha, essa parte não pode ser recuperada.</p>
            <div class="lembre-linha"><input class="campo" type="password" id="cv-senha" autocomplete="new-password" placeholder="Senha do cofre (8+ caracteres)" aria-label="Senha do cofre" style="flex:1;min-width:200px"><button class="btn solid" id="cv-criar">Criar cofre</button></div>`
       : st.cofre === 'fechado'
         ? `<p class="muted small">O cofre está fechado neste aparelho. Digite a senha para sincronizar a lista e as anotações.</p>
@@ -1463,7 +1543,7 @@ function telaMais() {
   const tercos = store.get('tercosRezados', 0);
   render(`
     <p ${r()}><span class="eyebrow">Ajustes</span></p>
-    <h1 ${r()}>Lu<em>men</em></h1>
+    <h1 ${r()}>Luz e <em>Cruz</em></h1>
     <p ${rc('lead')}>Exame de consciência, terço e o calendário dos santos, na palma da mão.</p>
     <hr ${rc('rule')}>
     <div ${rc('setting')}>
@@ -1491,7 +1571,7 @@ function telaMais() {
       </div>
       <button class="btn block" id="lembre-cal" hidden style="margin-top:10px">Adicionar ao calendário do celular</button>
       <button class="btn ghost block" id="lembre-notif" hidden style="margin-top:10px">Ativar avisos do navegador</button>
-      <p class="muted small" style="margin-top:10px">O aviso do calendário toca mesmo com o app fechado. Já o do navegador só funciona com o Lumen aberto ou em segundo plano. Na aba Hoje, o app também avisa depois da hora marcada.</p>
+      <p class="muted small" style="margin-top:10px">O aviso do calendário toca mesmo com o app fechado. Já o do navegador só funciona com o Luz e Cruz aberto ou em segundo plano. Na aba Hoje, o app também avisa depois da hora marcada.</p>
     </div>
     <div ${rc('setting')}>
       <span class="lbl">Lembrete da Cela</span>
@@ -1527,7 +1607,7 @@ function telaMais() {
     </div>` : ''}
     <div ${rc('setting')}>
       <span class="lbl">Privacidade</span>
-      <p class="muted">${contaDisponivel() ? 'Sem conta, o Lumen' : 'O Lumen'} não tem servidor${contagemConfigurada() ? '' : ' nem rastreamento'}: tudo fica só neste aparelho e pode ser apagado a qualquer momento.${contagemConfigurada() ? ' Só contamos, de forma anônima, quais telas são abertas, sem cookies e sem identificar você.' : ''}${contaDisponivel() ? ' Com conta, a ofensiva e os ajustes ficam no servidor (as respostas da Cela ficam só neste aparelho); a lista de confissão e as anotações vão cifradas com a senha do cofre, e ninguém além de você consegue lê-las. Você pode apagar a conta e tudo a qualquer hora.' : ''}</p>
+      <p class="muted">${contaDisponivel() ? 'Sem conta, o Luz e Cruz' : 'O Luz e Cruz'} não tem servidor${contagemConfigurada() ? '' : ' nem rastreamento'}: tudo fica só neste aparelho e pode ser apagado a qualquer momento.${contagemConfigurada() ? ' Só contamos, de forma anônima, quais telas são abertas, sem cookies e sem identificar você.' : ''}${contaDisponivel() ? ' Com conta, a ofensiva e os ajustes ficam no servidor (as respostas da Cela ficam só neste aparelho); a lista de confissão e as anotações vão cifradas com a senha do cofre, e ninguém além de você consegue lê-las. Você pode apagar a conta e tudo a qualquer hora.' : ''}</p>
       <button class="btn ghost" id="apagar" style="margin-top:6px">Apagar todos os meus dados</button>
     </div>
     <div ${rc('setting')}>
@@ -1594,7 +1674,7 @@ function telaMais() {
     if (!h) return;
     const [hh, mm] = h.split(':').map(Number);
     const ini = new Date(); ini.setHours(hh, mm, 0, 0);
-    baixarEvento({ nome: 'lumen-terco', titulo: 'Hora do terço', descricao: 'Um momento de oração. Abra o Lumen para rezar o terço de hoje.', inicio: ini, repete: true });
+    baixarEvento({ nome: 'lumen-terco', titulo: 'Hora do terço', descricao: 'Um momento de oração. Abra o Luz e Cruz para rezar o terço de hoje.', inicio: ini, repete: true });
     toast('Abra o arquivo para adicionar ao calendário');
   });
   $notif.addEventListener('click', async () => {
@@ -1629,7 +1709,7 @@ function telaMais() {
     if (!h) return;
     const [hh, mm] = h.split(':').map(Number);
     const ini = new Date(); ini.setHours(hh, mm, 0, 0);
-    baixarEvento({ nome: 'lumen-cela', titulo: 'A Cela: exame da noite', descricao: 'Uma pergunta, cinco minutos. Abra o Lumen e faça a Cela de hoje.', inicio: ini, repete: true });
+    baixarEvento({ nome: 'lumen-cela', titulo: 'A Cela: exame da noite', descricao: 'Uma pergunta, cinco minutos. Abra o Luz e Cruz e faça a Cela de hoje.', inicio: ini, repete: true });
     toast('Abra o arquivo para adicionar ao calendário');
   });
 
@@ -1651,7 +1731,7 @@ function telaMais() {
     if (!v || isNaN(ult)) return;
     const quando = new Date(ult); quando.setDate(quando.getDate() + v); quando.setHours(9, 0, 0, 0);
     if (quando < new Date()) { const amanha = new Date(); amanha.setDate(amanha.getDate() + 1); amanha.setHours(9, 0, 0, 0); quando.setTime(amanha.getTime()); }
-    baixarEvento({ nome: 'lumen-confissao', titulo: 'Confissão', descricao: `Já faz ${v} dias da última confissão. Abra o Lumen para fazer o exame de consciência.`, inicio: quando, repete: false });
+    baixarEvento({ nome: 'lumen-confissao', titulo: 'Confissão', descricao: `Já faz ${v} dias da última confissão. Abra o Luz e Cruz para fazer o exame de consciência.`, inicio: quando, repete: false });
     toast('Abra o arquivo para adicionar ao calendário');
   });
 

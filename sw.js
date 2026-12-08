@@ -1,5 +1,5 @@
 // Guarda o app para funcionar sem internet (ex.: dentro da igreja).
-const CACHE = 'lumen-v31';
+const CACHE = 'lumen-v33';
 const ARQUIVOS = [
   './', 'index.html', 'css/style.css', 'js/app.js', 'js/data/exames.js', 'js/data/terco.js', 'js/data/cela.js', 'js/data/santos.js', 'js/data/leituras.js', 'js/liturgia.js', 'js/conta.js', 'js/config.js', 'js/rosario.js', 'js/contagem.js',
   'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png',
@@ -29,7 +29,7 @@ self.addEventListener('fetch', (e) => {
   );
 });
 
-// Tocar no aviso de oração abre o Lumen no terço.
+// Tocar no aviso de oração abre o Luz e Cruz no terço.
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();
   e.waitUntil(self.clients.matchAll({ type: 'window' }).then((cs) => {
@@ -45,7 +45,7 @@ self.addEventListener('push', (e) => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (err) {}
   e.waitUntil(self.registration.showNotification(d.titulo || 'Hora do terço', {
-    body: d.corpo || 'Um momento de oração com o Lumen.',
+    body: d.corpo || 'Um momento de oração com o Luz e Cruz.',
     icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: 'lumen-terco', data: { url: d.url || './#/terco' },
   }));
 });
